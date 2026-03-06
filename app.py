@@ -22,19 +22,41 @@ print(BANNER)
 
 # ================= CONFIG ===================
 CONFIG_PATH = "config.json"
-if not os.path.exists(CONFIG_PATH):
-    print("❌ Missing config.json file.")
-    sys.exit(1)
+CONFIG = {}
+if os.path.exists(CONFIG_PATH):
+    with open(CONFIG_PATH, "r") as f:
+        CONFIG = json.load(f)
+else:
+    print("⚠️ config.json not found. Falling back to environment variables only.")
 
-with open(CONFIG_PATH, "r") as f:
-    CONFIG = json.load(f)
 
-API_ID = int(os.getenv("API_ID", CONFIG["API_ID"]))
-API_HASH = os.getenv("API_HASH", CONFIG["API_HASH"])
-CHANNEL_LINK = os.getenv("CHANNEL_LINK", CONFIG["CHANNEL_LINK"])
-MESSAGE_LINK = os.getenv("MESSAGE_LINK", CONFIG["MESSAGE_LINK"])
-REPORT_TEXT = os.getenv("REPORT_TEXT", CONFIG["REPORT_TEXT"])
-NUMBER_OF_REPORTS = int(os.getenv("NUMBER_OF_REPORTS", CONFIG["NUMBER_OF_REPORTS"]))
+def get_config_value(key: str, default=None, required: bool = True):
+    value = os.getenv(key)
+    if value is None:
+        value = CONFIG.get(key, default)
+
+    if required and (value is None or (isinstance(value, str) and not value.strip())):
+        print(f"❌ Missing required configuration value: {key}")
+        sys.exit(1)
+
+    return value
+
+
+def get_int_config_value(key: str, default=None) -> int:
+    value = get_config_value(key, default=default)
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        print(f"❌ Invalid integer value for {key}: {value!r}")
+        sys.exit(1)
+
+
+API_ID = get_int_config_value("API_ID")
+API_HASH = get_config_value("API_HASH")
+CHANNEL_LINK = get_config_value("CHANNEL_LINK")
+MESSAGE_LINK = get_config_value("MESSAGE_LINK")
+REPORT_TEXT = get_config_value("REPORT_TEXT", default="Illegal content detected")
+NUMBER_OF_REPORTS = get_int_config_value("NUMBER_OF_REPORTS", default=500)
 
 LOG_GROUP_LINK = "https://t.me/repostatus"
 LOG_GROUP_ID = 3651237907

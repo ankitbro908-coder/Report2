@@ -1,7 +1,7 @@
 {
   "name": "Telegram Multi-Session Reporter",
   "description": "Report Telegram messages using multiple user sessions automatically.",
-  "repository": "https://github.com/yourusername/auto_reporter",
+  "repository": "https://github.com/ankitbro908-coder/Report2",
   "env": {
     "API_ID": { "description": "Your Telegram API ID" },
     "API_HASH": { "description": "Your Telegram API HASH" },
@@ -11,7 +11,22 @@
     "SESSION_3": { "description": "Pyrogram session string 3 (optional)" },
     "CHANNEL_LINK": { "description": "Telegram channel/group link" },
     "MESSAGE_LINK": { "description": "Telegram message link" },
-    "REPORT_TEXT": { "description": "Why are you reporting this content", "value": "Illegal content detected" }
+    "REPORT_TEXT": { "description": "Why are you reporting this content", "value": "Illegal content detected" },
+    "REPORT_REASON_CHILD_ABUSE": { "description": "Set true to report child abuse content", "value": "false" },
+    "REPORT_REASON_VIOLENCE": { "description": "Set true to report violent content", "value": "false" },
+    "REPORT_REASON_ILLEGAL_GOODS": { "description": "Set true to report illegal goods or drugs", "value": "false" },
+    "REPORT_REASON_ILLEGAL_ADULT": { "description": "Set true to report explicit adult content", "value": "false" },
+    "REPORT_REASON_PERSONAL_DATA": { "description": "Set true to report leaked personal data", "value": "false" },
+    "REPORT_REASON_SCAM": { "description": "Set true to report scam content", "value": "true" },
+    "REPORT_REASON_COPYRIGHT": { "description": "Set true to report copyright infringement", "value": "false" },
+    "REPORT_REASON_SPAM": { "description": "Set true to report spam content", "value": "false" },
+    "REPORT_REASON_OTHER": { "description": "Set true to use the generic other report reason", "value": "false" }
+  },
+  "formation": {
+    "worker": {
+      "quantity": 1,
+      "size": "basic"
+    }
   },
   "buildpacks": [{ "url": "heroku/python" }]
 }

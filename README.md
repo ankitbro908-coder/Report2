@@ -20,7 +20,7 @@ It supports **multiple user sessions**, **custom report types**, and **Heroku on
 
 You can deploy this app to Heroku directly by clicking the button below 👇  
 
-[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/budhr357-wq/Report2)
+[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/ankitbro908-coder/Report2)
 ---
 
 ## 🧩 Required Environment Variables
@@ -50,6 +50,8 @@ Set these values in Heroku → **Settings → Config Vars**:
 
 Only **one** report type should be set to `true` at a time.  
 All others should remain `false`.
+
+If you prefer not to commit secrets to `config.json`, the app can also run using only environment variables.
 
 ---
 
